@@ -8,7 +8,7 @@ The only file the assurance gate reads. Changes to it are changes to what reache
 
 | Field | Value |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Owner | @mejiaroo1 |
 | Default | block |
 
@@ -46,6 +46,7 @@ Anything not decided below blocks. A new check that nobody has thought about yet
 | checkov | CKV_AWS_251 | block | Audited change |
 | checkov | CKV_AWS_67 | block | Audited change |
 | checkov | CKV_AWS_36 | block | Audited change (tamper-evident logs) |
+| checkov | CKV_AWS_18 | block | Audited change: every bucket of student data logs access (exceptions below name the two buckets audited another way) |
 | checkov | CKV_AWS_21 | block | Recoverable student data |
 | checkov | CKV_GCP_78 | block | Recoverable student data |
 | checkov | CKV_AWS_8 | block | Data at rest encrypted |
@@ -62,7 +63,6 @@ Anything not decided below blocks. A new check that nobody has thought about yet
 | checkov | CKV_AWS_35 | record | Customer-managed KMS keys for trail logs: same reasoning as CKV_AWS_145 |
 | checkov | CKV_GCP_38 | record | Customer-supplied disk keys: single tenant; Google-managed encryption is in place |
 | checkov | CKV2_AWS_62 | record | Bucket event notifications: nothing consumes them |
-| checkov | CKV_AWS_18 | record | S3 server access logs: object-level access is audited by CloudTrail data events instead |
 | checkov | CKV_GCP_62 | record | Bucket usage logs: object access is audited by Data Access audit logs instead |
 | zizmor | level:high | block | Protected pipeline |
 | zizmor | level:medium | block | Protected pipeline |
@@ -75,6 +75,9 @@ Exceptions name one exact finding (source, check, resource), with a reason, an a
 
 | Source | Check | Resource | Reason | Approver | Expires |
 |---|---|---|---|---|---|
+| checkov | CKV_AWS_18 | iac/aws/main.tf:aws_s3_bucket.exports | Object-level reads and writes on exports are audited by CloudTrail data events (aws_cloudtrail.audit, event_selector); server access logs would duplicate them less reliably | @mejiaroo1 | 2027-06-30 |
+| checkov | CKV_AWS_18 | iac/aws/main.tf:aws_s3_bucket.audit | Access logs for the audit-log bucket would have to go to another bucket that itself needs logging; the bucket is written only by CloudTrail, versioned and private | @mejiaroo1 | 2027-06-30 |
+| checkov | CKV_GCP_40 | iac/gcp/main.tf:google_compute_instance.app | Students reach the app directly on 443 until the HTTPS load balancer is built; SSH is closed to the internet (IAP only) | @mejiaroo1 | 2027-01-31 |
 
 ## Change log
 
@@ -82,3 +85,4 @@ Exceptions name one exact finding (source, check, resource), with a reason, an a
 |---|---|
 | 0.1.0 | Starter: no rules, default warn (everything passes) |
 | 1.0.0 | Default block; every check mapped to a control objective; conventional multi-tenant advice recorded with reasons |
+| 1.1.0 | S3 access logging blocks by default; three exact-finding exceptions with approver and expiry, added with the infrastructure fixes |
