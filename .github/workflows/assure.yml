@@ -1,0 +1,38 @@
+# STARTER - the assurance gate. Deliberately weak: Lab 11 asks you to find and fix what is wrong here.
+name: assure
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  assure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Announce
+        run: echo "Assuring change ${{ github.event.pull_request.title }}"
+      - name: Install scanners (Checkov 3.4.3, zizmor 1.32.0)
+        run: pip install --quiet checkov==3.4.3 zizmor==1.32.0
+      - name: IaC scan (Checkov, both clouds)
+        run: |
+          mkdir -p run-output
+          checkov -d iac --skip-path iac/local --framework terraform --quiet --compact -o json > run-output/checkov.json || true
+      - name: Pipeline scan (zizmor)
+        run: zizmor --offline --format json .github/workflows > run-output/zizmor.json || true
+      - name: Gate
+        run: python3 gate/evaluate.py --policy gate-policy.md --checkov run-output/checkov.json --zizmor run-output/zizmor.json --out run-output/gate-decision.md
+      - name: Snapshot the templates that were judged
+        if: always()
+        run: mkdir -p run-output/iac-snapshot && cp -r iac/aws iac/gcp gate-policy.md run-output/iac-snapshot/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: assurance-evidence
+          path: run-output/

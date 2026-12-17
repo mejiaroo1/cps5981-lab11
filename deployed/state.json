@@ -1,0 +1,10 @@
+{
+  "system": "cougar-advising",
+  "captured": "2026-11-02T14:05:00Z",
+  "source": "stand-in for a provider refresh of the live environment",
+  "ingress": [
+    { "name": "allow-https", "port": 443, "protocol": "tcp", "source": "0.0.0.0/0", "purpose": "advising web application" },
+    { "name": "allow-db-from-app", "port": 5432, "protocol": "tcp", "source": "10.20.1.0/24", "purpose": "database from the app subnet only" },
+    { "name": "temp-debug-ssh", "port": 22, "protocol": "tcp", "source": "0.0.0.0/0", "purpose": "TEMPORARY: vendor debugging during the October pilot outage, remove after" }
+  ]
+}

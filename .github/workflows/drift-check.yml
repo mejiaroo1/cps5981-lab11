@@ -1,0 +1,36 @@
+# Compares declared state (iac/local, rendered) with deployed state (deployed/). Exit code 2 means drift.
+name: drift-check
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+          terraform_wrapper: false
+      - name: Render the declared state (local provider; nothing is applied to a cloud)
+        run: |
+          terraform -chdir=iac/local init -input=false
+          terraform -chdir=iac/local apply -input=false -auto-approve
+      - name: Compare declared with deployed
+        # GitHub's bash runs with -e but without pipefail: piping into tee would hide exit code 2.
+        run: |
+          set +e
+          python3 scripts/drift_compare.py rendered/declared-state.json deployed/state.json > drift-report.md
+          code=$?
+          cat drift-report.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift-report
+          path: drift-report.md
