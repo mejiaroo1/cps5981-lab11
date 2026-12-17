@@ -152,6 +152,13 @@ resource "aws_iam_role_policy" "app" {
   })
 }
 
+# [W4] the administrative path that replaced SSH: Session Manager needs the agent to register and open
+# channels (found by review: with port 22 gone and only ssm:GetParameter, there was no way in at all)
+resource "aws_iam_role_policy_attachment" "app_session_manager" {
+  role       = aws_iam_role.app.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
 resource "aws_iam_instance_profile" "app" {
   name = "cougar-advising-app"
   role = aws_iam_role.app.name
