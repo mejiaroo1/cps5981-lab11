@@ -213,6 +213,36 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "audit" {
   }
 }
 
+# CloudTrail can write only its own prefix, and only for this trail (found by review: Checkov passed the
+# trail without this policy, but AWS refuses to create a trail whose bucket does not grant delivery)
+resource "aws_s3_bucket_policy" "audit" {
+  bucket = aws_s3_bucket.audit.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "CloudTrailAclCheck"
+        Effect    = "Allow"
+        Principal = { Service = "cloudtrail.amazonaws.com" }
+        Action    = "s3:GetBucketAcl"
+        Resource  = aws_s3_bucket.audit.arn
+        Condition = { StringEquals = { "aws:SourceArn" = "arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/cougar-advising-audit" } }
+      },
+      {
+        Sid       = "CloudTrailWrite"
+        Effect    = "Allow"
+        Principal = { Service = "cloudtrail.amazonaws.com" }
+        Action    = "s3:PutObject"
+        Resource  = "${aws_s3_bucket.audit.arn}/AWSLogs/${var.account_id}/*"
+        Condition = { StringEquals = {
+          "s3:x-amz-acl"  = "bucket-owner-full-control"
+          "aws:SourceArn" = "arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/cougar-advising-audit"
+        } }
+      }
+    ]
+  })
+}
+
 # [W5] the trail records, in every region, into its own bucket (not the exports bucket),
 #      with tamper-evident log files and object-level events for student exports
 resource "aws_cloudtrail" "audit" {
@@ -221,6 +251,7 @@ resource "aws_cloudtrail" "audit" {
   enable_logging             = true
   is_multi_region_trail      = true
   enable_log_file_validation = true
+  depends_on                 = [aws_s3_bucket_policy.audit]
 
   event_selector {
     read_write_type           = "All"
