@@ -8,15 +8,15 @@ Cougar Advising is declared for **AWS** (`iac/aws`) and **Google Cloud** (`iac/g
 
 | Path | What it is |
 |---|---|
-| `iac/aws`, `iac/gcp` | the same advising system on two clouds (seeded weaknesses marked `[W#]`) |
+| `iac/aws`, `iac/gcp` | the same advising system on two clouds (`[W#]` comments mark each seeded weakness and what replaced it) |
 | `iac/local` | the declared network posture, rendered locally with `hashicorp/local` 2.5.2 |
 | `deployed/` | the deployed state (stands in for a provider refresh of the live environment) |
 | `gate-policy.md` | the versioned policy: the only file the gate reads |
 | `gate/evaluate.py` | the gate: normalises Checkov and zizmor findings and decides each from the policy |
 | `scripts/drift_compare.py` | declared vs deployed; exit code 2 on drift |
-| `.github/workflows/assure.yml` | the assurance gate (starter: deliberately weak) |
+| `.github/workflows/assure.yml` | the assurance gate (hardened in Lab 11: least privilege, pinned actions, no injection) |
 | `.github/workflows/drift-check.yml` | the scheduled drift check |
-| `submission/` | the Lab 11 deliverables |
+| `submission/` | the Lab 11 deliverables and run record: start at [`submission/README.md`](submission/README.md) |
 
 ## Seeded weaknesses (from the white paper)
 
