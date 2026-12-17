@@ -1,0 +1,5 @@
+2026-12-16  git push origin HEAD:main  (empty commit, from a local branch)
+remote: - Changes must be made through a pull request.
+remote: - Required status check "assure" is expected.
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+Ruleset id 29766246 "protect-main": deletion, non_fast_forward, pull_request (0 approvals: sole maintainer), required_status_checks [assure] (strict). No bypass actors.

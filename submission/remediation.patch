@@ -1,0 +1,553 @@
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+new file mode 100644
+index 0000000..85f822f
+--- /dev/null
++++ b/.github/CODEOWNERS
+@@ -0,0 +1,7 @@
++# Changes to the gate, its policy, the pipeline, or declared/deployed state need the owner's review.
++*                 @mejiaroo1
++/.github/         @mejiaroo1
++/gate/            @mejiaroo1
++/gate-policy.md   @mejiaroo1
++/iac/             @mejiaroo1
++/deployed/        @mejiaroo1
+diff --git a/.github/workflows/assure.yml b/.github/workflows/assure.yml
+index b4d2ed3..51191da 100644
+--- a/.github/workflows/assure.yml
++++ b/.github/workflows/assure.yml
+@@ -1,4 +1,4 @@
+-# STARTER - the assurance gate. Deliberately weak: Lab 11 asks you to find and fix what is wrong here.
++# The assurance gate. Hardened in Lab 11: least privilege, actions pinned by commit, no expression injection.
+ name: assure
+ on:
+   pull_request:
+@@ -6,18 +6,25 @@ on:
+     branches: [main]
+   workflow_dispatch:
+ 
+-permissions: write-all
++permissions: {}
+ 
+ jobs:
+   assure:
+     runs-on: ubuntu-latest
++    permissions:
++      contents: read
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/setup-python@v5
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        with:
++          persist-credentials: false
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+         with:
+           python-version: "3.12"
+       - name: Announce
+-        run: echo "Assuring change ${{ github.event.pull_request.title }}"
++        # The title is attacker-controlled text: pass it as data through the environment, never into the script.
++        env:
++          PR_TITLE: ${{ github.event.pull_request.title }}
++        run: printf 'Assuring change %s\n' "$PR_TITLE"
+       - name: Install scanners (Checkov 3.4.3, zizmor 1.32.0)
+         run: pip install --quiet checkov==3.4.3 zizmor==1.32.0
+       - name: IaC scan (Checkov, both clouds)
+@@ -31,7 +38,7 @@ jobs:
+       - name: Snapshot the templates that were judged
+         if: always()
+         run: mkdir -p run-output/iac-snapshot && cp -r iac/aws iac/gcp gate-policy.md run-output/iac-snapshot/
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+         if: always()
+         with:
+           name: assurance-evidence
+diff --git a/.github/workflows/drift-check.yml b/.github/workflows/drift-check.yml
+index adb3263..bc51495 100644
+--- a/.github/workflows/drift-check.yml
++++ b/.github/workflows/drift-check.yml
+@@ -5,15 +5,18 @@ on:
+     - cron: "17 6 * * *"
+   workflow_dispatch:
+ 
+-permissions:
+-  contents: read
++permissions: {}
+ 
+ jobs:
+   drift:
+     runs-on: ubuntu-latest
++    permissions:
++      contents: read
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: hashicorp/setup-terraform@v3
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        with:
++          persist-credentials: false
++      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+         with:
+           terraform_version: 1.9.8
+           terraform_wrapper: false
+@@ -29,7 +32,7 @@ jobs:
+           code=$?
+           cat drift-report.md | tee -a "$GITHUB_STEP_SUMMARY"
+           exit $code
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+         if: always()
+         with:
+           name: drift-report
+diff --git a/deployed/state.json b/deployed/state.json
+index 37aca9f..2450f5f 100644
+--- a/deployed/state.json
++++ b/deployed/state.json
+@@ -1,10 +1,9 @@
+ {
+   "system": "cougar-advising",
+-  "captured": "2026-11-02T14:05:00Z",
++  "captured": "2026-12-16T00:00:00Z",
+   "source": "stand-in for a provider refresh of the live environment",
+   "ingress": [
+     { "name": "allow-https", "port": 443, "protocol": "tcp", "source": "0.0.0.0/0", "purpose": "advising web application" },
+-    { "name": "allow-db-from-app", "port": 5432, "protocol": "tcp", "source": "10.20.1.0/24", "purpose": "database from the app subnet only" },
+-    { "name": "temp-debug-ssh", "port": 22, "protocol": "tcp", "source": "0.0.0.0/0", "purpose": "TEMPORARY: vendor debugging during the October pilot outage, remove after" }
++    { "name": "allow-db-from-app", "port": 5432, "protocol": "tcp", "source": "10.20.1.0/24", "purpose": "database from the app subnet only" }
+   ]
+ }
+diff --git a/iac/aws/main.tf b/iac/aws/main.tf
+index 64e6af0..8a02997 100644
+--- a/iac/aws/main.tf
++++ b/iac/aws/main.tf
+@@ -1,5 +1,5 @@
+ # Cougar Advising on AWS. Scanned and reviewed only; never applied.
+-# STARTER: seeded weaknesses are marked [W#] (see README).
++# Remediated by control objective (Lab 11). [W#] marks where each seeded weakness was, and what replaced it.
+ 
+ terraform {
+   required_version = ">= 1.9.0"
+@@ -22,15 +22,37 @@ variable "account_id" {
+   default = "111122223333"
+ }
+ 
++variable "vpc_cidr" {
++  type    = string
++  default = "10.20.0.0/16"
++}
++
+ # ---------- Student data exports ----------
+ resource "aws_s3_bucket" "exports" {
+   bucket = "cougar-advising-exports"
+ }
+ 
+-# [W1] exports readable by anyone; no public access block
+-resource "aws_s3_bucket_acl" "exports" {
++# [W1] no public ACL: ownership enforced (ACLs disabled) and every form of public access blocked
++resource "aws_s3_bucket_ownership_controls" "exports" {
++  bucket = aws_s3_bucket.exports.id
++  rule {
++    object_ownership = "BucketOwnerEnforced"
++  }
++}
++
++resource "aws_s3_bucket_public_access_block" "exports" {
++  bucket                  = aws_s3_bucket.exports.id
++  block_public_acls       = true
++  block_public_policy     = true
++  ignore_public_acls      = true
++  restrict_public_buckets = true
++}
++
++resource "aws_s3_bucket_versioning" "exports" {
+   bucket = aws_s3_bucket.exports.id
+-  acl    = "public-read"
++  versioning_configuration {
++    status = "Enabled"
++  }
+ }
+ 
+ resource "aws_s3_bucket_server_side_encryption_configuration" "exports" {
+@@ -43,8 +65,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "exports" {
+ }
+ 
+ # ---------- Deploy identity for the pipeline ----------
+-# [W3] GitHub OIDC trust with an audience condition but no repository condition:
+-#      any repository on GitHub can assume this role.
++# [W3] trust only this repository's main branch, with the audience pinned
+ resource "aws_iam_role" "deploy" {
+   name = "cougar-advising-deploy"
+   assume_role_policy = jsonencode({
+@@ -54,19 +75,26 @@ resource "aws_iam_role" "deploy" {
+       Action    = "sts:AssumeRoleWithWebIdentity"
+       Principal = { Federated = "arn:aws:iam::${var.account_id}:oidc-provider/token.actions.githubusercontent.com" }
+       Condition = {
+-        StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com" }
++        StringEquals = {
++          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
++          "token.actions.githubusercontent.com:sub" = "repo:mejiaroo1/cps5981-lab11:ref:refs/heads/main"
++        }
+       }
+     }]
+   })
+ }
+ 
+-# [W2] the deploy identity is effectively account owner
++# [W2] the pipeline may publish exports, and nothing else
+ resource "aws_iam_role_policy" "deploy" {
+-  name = "deploy-everything"
++  name = "deploy-exports-only"
+   role = aws_iam_role.deploy.id
+   policy = jsonencode({
+-    Version   = "2012-10-17"
+-    Statement = [{ Effect = "Allow", Action = "*", Resource = "*" }]
++    Version = "2012-10-17"
++    Statement = [{
++      Effect   = "Allow"
++      Action   = ["s3:PutObject", "s3:GetObject"]
++      Resource = "${aws_s3_bucket.exports.arn}/*"
++    }]
+   })
+ }
+ 
+@@ -76,51 +104,161 @@ resource "aws_security_group" "app" {
+   description = "Advising application server"
+ 
+   ingress {
+-    description = "HTTPS from anywhere"
++    description = "HTTPS from anywhere: the advising web application"
+     from_port   = 443
+     to_port     = 443
+     protocol    = "tcp"
+     cidr_blocks = ["0.0.0.0/0"]
+   }
+ 
+-  # [W4] administrative access open to the internet
+-  ingress {
+-    from_port   = 22
+-    to_port     = 22
++  # [W4] no SSH ingress at all: administration is through SSM Session Manager (IAM-authorised, logged)
++
++  egress {
++    description = "HTTPS out: package mirrors and AWS APIs"
++    from_port   = 443
++    to_port     = 443
+     protocol    = "tcp"
+     cidr_blocks = ["0.0.0.0/0"]
+   }
+ 
+   egress {
+-    description = "All outbound"
+-    from_port   = 0
+-    to_port     = 0
+-    protocol    = "-1"
+-    cidr_blocks = ["0.0.0.0/0"]
++    description = "PostgreSQL to the database inside the VPC"
++    from_port   = 5432
++    to_port     = 5432
++    protocol    = "tcp"
++    cidr_blocks = [var.vpc_cidr]
+   }
+ }
+ 
++# Instance identity: reads its own database secret, nothing more
++resource "aws_iam_role" "app" {
++  name = "cougar-advising-app"
++  assume_role_policy = jsonencode({
++    Version   = "2012-10-17"
++    Statement = [{ Effect = "Allow", Action = "sts:AssumeRole", Principal = { Service = "ec2.amazonaws.com" } }]
++  })
++}
++
++resource "aws_iam_role_policy" "app" {
++  name = "read-db-secret"
++  role = aws_iam_role.app.id
++  policy = jsonencode({
++    Version = "2012-10-17"
++    Statement = [{
++      Effect   = "Allow"
++      Action   = ["ssm:GetParameter"]
++      Resource = "arn:aws:ssm:${var.region}:${var.account_id}:parameter/cougar-advising/db-password"
++    }]
++  })
++}
++
++resource "aws_iam_instance_profile" "app" {
++  name = "cougar-advising-app"
++  role = aws_iam_role.app.name
++}
++
+ resource "aws_instance" "app" {
+   ami                    = "ami-0abcdef1234567890"
+   instance_type          = "t3.small"
+   vpc_security_group_ids = [aws_security_group.app.id]
++  iam_instance_profile   = aws_iam_instance_profile.app.name
++  ebs_optimized          = true
++  monitoring             = true
++
++  metadata_options {
++    http_tokens = "required"
++  }
++
++  root_block_device {
++    encrypted = true
++  }
+ 
+-  # [W6] database password in plain text in the start-up script
++  # [W6] no secret in the template: the password is a SecureString in SSM Parameter Store,
++  #      read at boot by the instance role
+   user_data = <<-EOT
+     #!/bin/bash
+-    cat > /etc/advising/db.conf <<CONF
+-    host=advising-db.internal
+-    user=advising
+-    pass=Cougar-Advising-2026
+-    CONF
++    pass=$(aws ssm get-parameter --with-decryption --name /cougar-advising/db-password --query Parameter.Value --output text)
++    printf 'host=advising-db.internal\nuser=advising\npass=%s\n' "$pass" > /etc/advising/db.conf
++    chmod 600 /etc/advising/db.conf
+     systemctl restart advising
+   EOT
+ }
+ 
+ # ---------- Audit trail ----------
+-# [W5] the trail exists but records nothing
++resource "aws_s3_bucket" "audit" {
++  bucket = "cougar-advising-audit"
++}
++
++resource "aws_s3_bucket_public_access_block" "audit" {
++  bucket                  = aws_s3_bucket.audit.id
++  block_public_acls       = true
++  block_public_policy     = true
++  ignore_public_acls      = true
++  restrict_public_buckets = true
++}
++
++resource "aws_s3_bucket_versioning" "audit" {
++  bucket = aws_s3_bucket.audit.id
++  versioning_configuration {
++    status = "Enabled"
++  }
++}
++
++resource "aws_s3_bucket_server_side_encryption_configuration" "audit" {
++  bucket = aws_s3_bucket.audit.id
++  rule {
++    apply_server_side_encryption_by_default {
++      sse_algorithm = "AES256"
++    }
++  }
++}
++
++# CloudTrail can write only its own prefix, and only for this trail (found by review: Checkov passed the
++# trail without this policy, but AWS refuses to create a trail whose bucket does not grant delivery)
++resource "aws_s3_bucket_policy" "audit" {
++  bucket = aws_s3_bucket.audit.id
++  policy = jsonencode({
++    Version = "2012-10-17"
++    Statement = [
++      {
++        Sid       = "CloudTrailAclCheck"
++        Effect    = "Allow"
++        Principal = { Service = "cloudtrail.amazonaws.com" }
++        Action    = "s3:GetBucketAcl"
++        Resource  = aws_s3_bucket.audit.arn
++        Condition = { StringEquals = { "aws:SourceArn" = "arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/cougar-advising-audit" } }
++      },
++      {
++        Sid       = "CloudTrailWrite"
++        Effect    = "Allow"
++        Principal = { Service = "cloudtrail.amazonaws.com" }
++        Action    = "s3:PutObject"
++        Resource  = "${aws_s3_bucket.audit.arn}/AWSLogs/${var.account_id}/*"
++        Condition = { StringEquals = {
++          "s3:x-amz-acl"  = "bucket-owner-full-control"
++          "aws:SourceArn" = "arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/cougar-advising-audit"
++        } }
++      }
++    ]
++  })
++}
++
++# [W5] the trail records, in every region, into its own bucket (not the exports bucket),
++#      with tamper-evident log files and object-level events for student exports
+ resource "aws_cloudtrail" "audit" {
+-  name           = "cougar-advising-audit"
+-  s3_bucket_name = aws_s3_bucket.exports.id
+-  enable_logging = false
++  name                       = "cougar-advising-audit"
++  s3_bucket_name             = aws_s3_bucket.audit.id
++  enable_logging             = true
++  is_multi_region_trail      = true
++  enable_log_file_validation = true
++  depends_on                 = [aws_s3_bucket_policy.audit]
++
++  event_selector {
++    read_write_type           = "All"
++    include_management_events = true
++    data_resource {
++      type   = "AWS::S3::Object"
++      values = ["${aws_s3_bucket.exports.arn}/"]
++    }
++  }
+ }
+diff --git a/iac/gcp/main.tf b/iac/gcp/main.tf
+index 090fc84..e90c2ad 100644
+--- a/iac/gcp/main.tf
++++ b/iac/gcp/main.tf
+@@ -1,5 +1,5 @@
+ # Cougar Advising on Google Cloud. Scanned and reviewed only; never applied.
+-# STARTER: seeded weaknesses are marked [W#] (see README).
++# Remediated by control objective (Lab 11). [W#] marks where each seeded weakness was, and what replaced it.
+ 
+ terraform {
+   required_version = ">= 1.9.0"
+@@ -24,16 +24,16 @@ variable "region" {
+ }
+ 
+ # ---------- Student data exports ----------
++# [W1] no allUsers binding; public access prevention enforced; uniform access (no object ACLs)
+ resource "google_storage_bucket" "exports" {
+-  name     = "cougar-advising-exports"
+-  location = "US"
+-}
++  name                        = "cougar-advising-exports"
++  location                    = "US"
++  uniform_bucket_level_access = true
++  public_access_prevention    = "enforced"
+ 
+-# [W1] exports readable by anyone on the internet
+-resource "google_storage_bucket_iam_member" "exports_public" {
+-  bucket = google_storage_bucket.exports.name
+-  role   = "roles/storage.objectViewer"
+-  member = "allUsers"
++  versioning {
++    enabled = true
++  }
+ }
+ 
+ # ---------- Deploy identity for the pipeline ----------
+@@ -42,18 +42,18 @@ resource "google_service_account" "deploy" {
+   display_name = "Cougar Advising deploy"
+ }
+ 
+-# [W2] the deploy identity is project owner
+-resource "google_project_iam_member" "deploy_owner" {
+-  project = var.project
+-  role    = "roles/owner"
+-  member  = "serviceAccount:${google_service_account.deploy.email}"
++# [W2] the pipeline may write exports to this one bucket, nothing else (was roles/owner on the project)
++resource "google_storage_bucket_iam_member" "deploy_exports" {
++  bucket = google_storage_bucket.exports.name
++  role   = "roles/storage.objectAdmin"
++  member = "serviceAccount:${google_service_account.deploy.email}"
+ }
+ 
+ resource "google_iam_workload_identity_pool" "github" {
+   workload_identity_pool_id = "github"
+ }
+ 
+-# [W3] GitHub OIDC trust with no condition on repository or subject
++# [W3] trust only this repository's main branch: conditioned on the subject, not only the repository
+ resource "google_iam_workload_identity_pool_provider" "github" {
+   workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
+   workload_identity_pool_provider_id = "github"
+@@ -61,6 +61,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
+     "google.subject"       = "assertion.sub"
+     "attribute.repository" = "assertion.repository"
+   }
++  attribute_condition = "assertion.sub == 'repo:mejiaroo1/cps5981-lab11:ref:refs/heads/main'"
+   oidc {
+     issuer_uri = "https://token.actions.githubusercontent.com"
+   }
+@@ -69,7 +70,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
+ resource "google_service_account_iam_member" "deploy_wif" {
+   service_account_id = google_service_account.deploy.name
+   role               = "roles/iam.workloadIdentityUser"
+-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/*"
++  member             = "principal://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/subject/repo:mejiaroo1/cps5981-lab11:ref:refs/heads/main"
+ }
+ 
+ # ---------- Application server ----------
+@@ -88,17 +89,28 @@ resource "google_compute_firewall" "https" {
+   }
+ }
+ 
+-# [W4] administrative access open to the internet
+-resource "google_compute_firewall" "ssh" {
+-  name          = "allow-ssh"
++# [W4] SSH only through Identity-Aware Proxy (IAM-authorised, logged), never from the internet
++resource "google_compute_firewall" "ssh_via_iap" {
++  name          = "allow-ssh-from-iap"
+   network       = google_compute_network.advising.name
+-  source_ranges = ["0.0.0.0/0"]
++  source_ranges = ["35.235.240.0/20"]
+   allow {
+     protocol = "tcp"
+     ports    = ["22"]
+   }
+ }
+ 
++resource "google_service_account" "app" {
++  account_id   = "cougar-advising-app"
++  display_name = "Cougar Advising application server"
++}
++
++resource "google_secret_manager_secret_iam_member" "app_db_password" {
++  secret_id = "cougar-advising-db-password"
++  role      = "roles/secretmanager.secretAccessor"
++  member    = "serviceAccount:${google_service_account.app.email}"
++}
++
+ resource "google_compute_instance" "app" {
+   name         = "cougar-advising-app"
+   machine_type = "e2-small"
+@@ -115,24 +127,43 @@ resource "google_compute_instance" "app" {
+     access_config {}
+   }
+ 
+-  # [W6] database password in plain text in the start-up script
++  service_account {
++    email  = google_service_account.app.email
++    scopes = ["cloud-platform"]
++  }
++
++  shielded_instance_config {
++    enable_secure_boot          = true
++    enable_vtpm                 = true
++    enable_integrity_monitoring = true
++  }
++
++  metadata = {
++    block-project-ssh-keys = true
++  }
++
++  # [W6] no secret in the template: the password is read from Secret Manager at boot
+   metadata_startup_script = <<-EOT
+     #!/bin/bash
+-    cat > /etc/advising/db.conf <<CONF
+-    host=advising-db.internal
+-    user=advising
+-    pass=Cougar-Advising-2026
+-    CONF
++    pass=$(gcloud secrets versions access latest --secret=cougar-advising-db-password)
++    printf 'host=advising-db.internal\nuser=advising\npass=%s\n' "$pass" > /etc/advising/db.conf
++    chmod 600 /etc/advising/db.conf
+     systemctl restart advising
+   EOT
+ }
+ 
+ # ---------- Audit trail ----------
+-# [W5] admin activity only: reads and writes of student data are not logged
++# [W5] reads and writes of student data are logged, not only admin activity
+ resource "google_project_iam_audit_config" "audit" {
+   project = var.project
+   service = "storage.googleapis.com"
+   audit_log_config {
+     log_type = "ADMIN_READ"
+   }
++  audit_log_config {
++    log_type = "DATA_READ"
++  }
++  audit_log_config {
++    log_type = "DATA_WRITE"
++  }
+ }

@@ -1,0 +1,2074 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_393",
+                "bc_check_id": null,
+                "check_name": "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "assume_role_policy"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_role.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.GithubActionsOIDCTrustPolicyOnRole",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "breadcrumbs": {
+                    "assume_role_policy": [
+                        {
+                            "type": "variable",
+                            "name": "account_id",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_63",
+                "bc_check_id": "BC_AWS_IAM_48",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-48",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_290",
+                "bc_check_id": "BC_AWS_IAM_85",
+                "check_name": "Ensure IAM policies does not allow write access without constraints",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-290",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_289",
+                "bc_check_id": "BC_AWS_IAM_84",
+                "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-289",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": "BC_AWS_IAM_47",
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_355",
+                "bc_check_id": "BC_AWS_IAM_88",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-355",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_288",
+                "bc_check_id": "BC_AWS_IAM_83",
+                "check_name": "Ensure IAM policies does not allow data exfiltration",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-288",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_286",
+                "bc_check_id": "BC_AWS_IAM_81",
+                "check_name": "Ensure IAM policies does not allow privilege escalation",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-286",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_287",
+                "bc_check_id": "BC_AWS_IAM_82",
+                "check_name": "Ensure IAM policies does not allow credentials exposure",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-287",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ingress/[1]/from_port",
+                        "ingress/[1]/to_port",
+                        "ingress/[1]/cidr_blocks",
+                        "ingress/[1]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    74,
+                    101
+                ],
+                "resource": "aws_security_group.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "description",
+                        "ingress/[1]"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    74,
+                    101
+                ],
+                "resource": "aws_security_group.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "egress/[0]/from_port",
+                        "egress/[0]/to_port",
+                        "egress/[0]/cidr_blocks",
+                        "egress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    74,
+                    101
+                ],
+                "resource": "aws_security_group.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_79",
+                "bc_check_id": "BC_AWS_GENERAL_31",
+                "check_name": "Ensure Instance Metadata Service Version 1 is not enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "metadata_options/[0]/http_tokens"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    103,
+                    118
+                ],
+                "resource": "aws_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IMDSv1Disabled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_135",
+                "bc_check_id": "BC_AWS_GENERAL_68",
+                "check_name": "Ensure that EC2 is EBS optimized",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ebs_optimized"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    103,
+                    118
+                ],
+                "resource": "aws_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EC2EBSOptimized",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ec2-is-ebs-optimized",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_126",
+                "bc_check_id": "BC_AWS_LOGGING_26",
+                "check_name": "Ensure that detailed monitoring is enabled for EC2 instances",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "monitoring"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    103,
+                    118
+                ],
+                "resource": "aws_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EC2DetailedMonitoringEnabled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/ensure-that-detailed-monitoring-is-enabled-for-ec2-instances",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_8",
+                "bc_check_id": "BC_AWS_GENERAL_13",
+                "check_name": "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "root_block_device"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    103,
+                    118
+                ],
+                "resource": "aws_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.LaunchConfigurationEBSEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-13",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_252",
+                "bc_check_id": "BC_AWS_GENERAL_175",
+                "check_name": "Ensure CloudTrail defines an SNS Topic",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "sns_topic_name"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    122,
+                    126
+                ],
+                "resource": "aws_cloudtrail.audit",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailDefinesSNSTopic",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-cloudtrail-defines-an-sns-topic",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_36",
+                "bc_check_id": "BC_AWS_LOGGING_2",
+                "check_name": "Ensure CloudTrail log file validation is enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "enable_log_file_validation"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    122,
+                    126
+                ],
+                "resource": "aws_cloudtrail.audit",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailLogValidation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_251",
+                "bc_check_id": "BC_AWS_GENERAL_172",
+                "check_name": "Ensure CloudTrail logging is enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "enable_logging"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    122,
+                    126
+                ],
+                "resource": "aws_cloudtrail.audit",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailEnableLogging",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-cloudtrail-logging-is-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_67",
+                "bc_check_id": "BC_AWS_LOGGING_1",
+                "check_name": "Ensure CloudTrail is enabled in all Regions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "is_multi_region_trail"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    122,
+                    126
+                ],
+                "resource": "aws_cloudtrail.audit",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailMultiRegion",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-1",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_35",
+                "bc_check_id": "BC_AWS_LOGGING_7",
+                "check_name": "Ensure CloudTrail logs are encrypted at rest using KMS CMKs",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    122,
+                    126
+                ],
+                "resource": "aws_cloudtrail.audit",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailEncryptionWithCMK",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-7",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_GCP_78",
+                "bc_check_id": "BC_GCP_GENERAL_39",
+                "check_name": "Ensure Cloud storage has versioning enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "versioning/[0]/enabled"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    27,
+                    30
+                ],
+                "resource": "google_storage_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.CloudStorageVersioningEnabled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-general-policies/ensure-gcp-cloud-storage-has-versioning-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf"
+            },
+            {
+                "check_id": "CKV_GCP_29",
+                "bc_check_id": "BC_GCP_GCS_2",
+                "check_name": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "uniform_bucket_level_access"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    27,
+                    30
+                ],
+                "resource": "google_storage_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleStorageBucketUniformAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-storage-gcs-policies/bc-gcp-gcs-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf"
+            },
+            {
+                "check_id": "CKV_GCP_62",
+                "bc_check_id": "BC_GCP_GCS_3",
+                "check_name": "Bucket should log access",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "logging/[0]/log_bucket"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    27,
+                    30
+                ],
+                "resource": "google_storage_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.CloudStorageLogging",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-storage-gcs-policies/bc-gcp-logging-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf"
+            },
+            {
+                "check_id": "CKV_GCP_114",
+                "bc_check_id": "BC_GCP_GENERAL_44",
+                "check_name": "Ensure public access prevention is enforced on Cloud Storage bucket",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "public_access_prevention"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    27,
+                    30
+                ],
+                "resource": "google_storage_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleStoragePublicAccessPrevention",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-general-policies/bc-google-cloud-114",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf"
+            },
+            {
+                "check_id": "CKV_GCP_28",
+                "bc_check_id": "BC_GCP_PUBLIC_1",
+                "check_name": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "members",
+                        "member"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    33,
+                    37
+                ],
+                "resource": "google_storage_bucket_iam_member.exports_public",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleStorageBucketNotPublic",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-public-policies/bc-gcp-public-1",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "bucket": [
+                        {
+                            "type": "resource",
+                            "name": "google_storage_bucket.exports",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_117",
+                "bc_check_id": "BC_GCP_IAM_16",
+                "check_name": "Ensure basic roles are not used at project level.",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "role"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    46,
+                    50
+                ],
+                "resource": "google_project_iam_member.deploy_owner",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleProjectBasicRole",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-iam-policies/bc-google-cloud-117",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "project": [
+                        {
+                            "type": "variable",
+                            "name": "project",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_49",
+                "bc_check_id": "BC_GCP_IAM_10",
+                "check_name": "Ensure roles do not impersonate or manage Service Accounts used at project level",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "role"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    46,
+                    50
+                ],
+                "resource": "google_project_iam_member.deploy_owner",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleProjectImpersonationRole",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-iam-policies/bc-gcp-iam-10",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "project": [
+                        {
+                            "type": "variable",
+                            "name": "project",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_125",
+                "bc_check_id": "BC_GCP_IAM_18",
+                "check_name": "Ensure GCP GitHub Actions OIDC trust policy is configured securely",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    57,
+                    67
+                ],
+                "resource": "google_iam_workload_identity_pool_provider.github",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GithubActionsOIDCTrustPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-iam-policies/gcp-iam-125",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "workload_identity_pool_id": [
+                        {
+                            "type": "resource",
+                            "name": "google_iam_workload_identity_pool.github",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_118",
+                "bc_check_id": "BC_GCP_IAM_17",
+                "check_name": "Ensure IAM workload identity pool provider is restricted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "attribute_condition"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    57,
+                    67
+                ],
+                "resource": "google_iam_workload_identity_pool_provider.github",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleIAMWorkloadIdentityConditional",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-iam-policies/bc-google-cloud-118",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "workload_identity_pool_id": [
+                        {
+                            "type": "resource",
+                            "name": "google_iam_workload_identity_pool.github",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_2",
+                "bc_check_id": "BC_GCP_NETWORKING_1",
+                "check_name": "Ensure Google compute firewall ingress does not allow unrestricted ssh access",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "allow/[0]/ports",
+                        "source_ranges"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    92,
+                    100
+                ],
+                "resource": "google_compute_firewall.ssh",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleComputeFirewallUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-networking-policies/bc-gcp-networking-1",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "network": [
+                        {
+                            "type": "resource",
+                            "name": "google_compute_network.advising",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_39",
+                "bc_check_id": "BC_GCP_GENERAL_3",
+                "check_name": "Ensure Compute instances are launched with Shielded VM enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    102,
+                    128
+                ],
+                "resource": "google_compute_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleComputeShieldedVM",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-general-policies/bc-gcp-general-y",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "network_interface.network": [
+                        {
+                            "type": "resource",
+                            "name": "google_compute_network.advising",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_32",
+                "bc_check_id": "BC_GCP_NETWORKING_8",
+                "check_name": "Ensure 'Block Project-wide SSH keys' is enabled for VM instances",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "metadata/block-project-ssh-keys"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    102,
+                    128
+                ],
+                "resource": "google_compute_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleComputeBlockProjectSSH",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-networking-policies/bc-gcp-networking-8",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "network_interface.network": [
+                        {
+                            "type": "resource",
+                            "name": "google_compute_network.advising",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_40",
+                "bc_check_id": "BC_GCP_PUBLIC_2",
+                "check_name": "Ensure that Compute instances do not have public IP addresses",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "network_interface/[0]/access_config"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    102,
+                    128
+                ],
+                "resource": "google_compute_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleComputeExternalIP",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-public-policies/bc-gcp-public-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "network_interface.network": [
+                        {
+                            "type": "resource",
+                            "name": "google_compute_network.advising",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_GCP_38",
+                "bc_check_id": "BC_GCP_GENERAL_2",
+                "check_name": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK)",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "boot_disk",
+                        "boot_disk/[0]/disk_encryption_key_raw",
+                        "boot_disk/[0]/kms_key_self_link"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/gcp/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "repo_file_path": "/iac/gcp/main.tf",
+                "file_line_range": [
+                    102,
+                    128
+                ],
+                "resource": "google_compute_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.gcp.GoogleComputeBootDiskEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-general-policies/encrypt-boot-disks-for-instances-with-cseks",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                "breadcrumbs": {
+                    "network_interface.network": [
+                        {
+                            "type": "resource",
+                            "name": "google_compute_network.advising",
+                            "path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/gcp/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": "BC_AWS_NETWORKING_52",
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_acls",
+                        "resource_type",
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": "BC_AWS_GENERAL_72",
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "replication_configuration/rules/*/status",
+                        "rule/*/status",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": "BC_AWS_LOGGING_36",
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": "BC_AWS_LOGGING_35",
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "lifecycle_rule",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_10",
+                "bc_check_id": "BC_AWS_LOGGING_27",
+                "check_name": "Ensure CloudTrail trails are integrated with CloudWatch Logs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_cloudtrail": {
+                            "audit": {
+                                "__end_line__": 126,
+                                "__start_line__": 122,
+                                "enable_logging": [
+                                    false
+                                ],
+                                "name": [
+                                    "cougar-advising-audit"
+                                ],
+                                "s3_bucket_name": [
+                                    "aws_s3_bucket.exports.id"
+                                ],
+                                "__address__": "aws_cloudtrail.audit",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "cloud_watch_logs_group_arn"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    122,
+                    126
+                ],
+                "resource": "aws_cloudtrail.audit",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/ensure-cloudtrail-trails-are-integrated-with-cloudwatch-logs",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_41",
+                "bc_check_id": "BC_AWS_IAM_69",
+                "check_name": "Ensure an IAM role is attached to EC2 instance",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_instance": {
+                            "app": {
+                                "__end_line__": 118,
+                                "__start_line__": 103,
+                                "ami": [
+                                    "ami-0abcdef1234567890"
+                                ],
+                                "instance_type": [
+                                    "t3.small"
+                                ],
+                                "user_data": [
+                                    null
+                                ],
+                                "vpc_security_group_ids": [
+                                    [
+                                        "aws_security_group.app.id"
+                                    ]
+                                ],
+                                "__address__": "aws_instance.app",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "iam_instance_profile"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    103,
+                    118
+                ],
+                "resource": "aws_instance.app",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-an-iam-role-is-attached-to-ec2-instance",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_40",
+                "bc_check_id": "BC_AWS_IAM_73",
+                "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_iam_role_policy": {
+                            "deploy": {
+                                "__end_line__": 71,
+                                "__start_line__": 64,
+                                "name": [
+                                    "deploy-everything"
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Effect": "Allow",
+                                                "Action": "*",
+                                                "Resource": "*"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "role": [
+                                    "aws_iam_role.deploy.id"
+                                ],
+                                "__address__": "aws_iam_role_policy.deploy",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "statement[?(@/effect == Allow)]/actions[*]"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    64,
+                    71
+                ],
+                "resource": "aws_iam_role_policy.deploy",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-40",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": "BC_AWS_S3_1",
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "acl",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "resource_type",
+                        "access_control_policy",
+                        "access_control_policy/grant"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": "BC_AWS_S3_13",
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "logging",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": "BC_AWS_S3_16",
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "versioning/enabled",
+                        "resource_type",
+                        "versioning_configuration/status"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": "BC_AWS_GENERAL_56",
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "exports": {
+                                "__end_line__": 28,
+                                "__start_line__": 26,
+                                "bucket": [
+                                    "cougar-advising-exports"
+                                ],
+                                "__address__": "aws_s3_bucket.exports",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/aws/main.tf",
+                "file_abs_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf",
+                "repo_file_path": "/iac/aws/main.tf",
+                "file_line_range": [
+                    26,
+                    28
+                ],
+                "resource": "aws_s3_bucket.exports",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/runner/work/cps5981-lab11/cps5981-lab11/iac/aws/main.tf"
+            }
+        ]
+    },
+    "summary": {
+        "passed": 37,
+        "failed": 46,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 20,
+        "checkov_version": "3.4.3"
+    }
+}
