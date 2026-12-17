@@ -1,0 +1,7 @@
+# Changes to the gate, its policy, the pipeline, or declared/deployed state need the owner's review.
+*                 @mejiaroo1
+/.github/         @mejiaroo1
+/gate/            @mejiaroo1
+/gate-policy.md   @mejiaroo1
+/iac/             @mejiaroo1
+/deployed/        @mejiaroo1

@@ -1,4 +1,4 @@
-# STARTER - the assurance gate. Deliberately weak: Lab 11 asks you to find and fix what is wrong here.
+# The assurance gate. Hardened in Lab 11: least privilege, actions pinned by commit, no expression injection.
 name: assure
 on:
   pull_request:
@@ -6,18 +6,25 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions: write-all
+permissions: {}
 
 jobs:
   assure:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: Announce
-        run: echo "Assuring change ${{ github.event.pull_request.title }}"
+        # The title is attacker-controlled text: pass it as data through the environment, never into the script.
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf 'Assuring change %s\n' "$PR_TITLE"
       - name: Install scanners (Checkov 3.4.3, zizmor 1.32.0)
         run: pip install --quiet checkov==3.4.3 zizmor==1.32.0
       - name: IaC scan (Checkov, both clouds)
@@ -31,7 +38,7 @@ jobs:
       - name: Snapshot the templates that were judged
         if: always()
         run: mkdir -p run-output/iac-snapshot && cp -r iac/aws iac/gcp gate-policy.md run-output/iac-snapshot/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: assurance-evidence
