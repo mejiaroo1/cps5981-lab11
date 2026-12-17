@@ -1,10 +1,10 @@
 # Remediation diff: the change, and the reason for each element
 
-The full unified diff from the starter (`c88334a`) to the final `main` (`71ed8f8`) is in [`remediation.patch`](remediation.patch). The templates as they were and as they are now are in [`iac-before/`](iac-before/) and [`iac-after/`](iac-after/), and both match the `iac-snapshot` in the Run A and Run C2 artifacts byte for byte. Every element went through a pull request:
+The full unified diff from the starter (`c88334a`) to the final templates on `main` (`d7efbb1`) is in [`remediation.patch`](remediation.patch). The templates as they were and as they are now are in [`iac-before/`](iac-before/) and [`iac-after/`](iac-after/), and both match the `iac-snapshot` in the Run A and Run C3 artifacts byte for byte. Every element went through a pull request:
 
 - **PR #1** made three changes: policy v1.0.0, then the infrastructure fixes plus policy v1.1.0, then the pipeline fixes.
 - **PR #2** reconciled the drift.
-- **PR #3** fixed a trail delivery defect that review found and the scanner did not.
+- **PR #3** and **PR #5** fixed two defects in my own remediation that review found and the scanner did not.
 
 The fixes are organised by control objective, not by check ID. A check ID says what one scanner rule looked for. The objective says what the system has to guarantee, and it is the same on both clouds.
 
@@ -35,6 +35,7 @@ The fixes are organised by control objective, not by check ID. A check ID says w
 | Element | AWS | Google Cloud | Reason |
 |---|---|---|---|
 | Close SSH to the internet | Port 22 ingress deleted outright. Administration goes through SSM Session Manager, which is IAM-authorised and recorded in CloudTrail | `allow-ssh` from `0.0.0.0/0` became `allow-ssh-from-iap` from `35.235.240.0/20` (Identity-Aware Proxy only) | Every administrative session is now authenticated by the cloud's identity system and logged. The platforms differ: AWS needs no port at all, while GCP's IAP still arrives on 22 from Google's proxy range. |
+| Make the replacement path work (PR #5) | `aws_iam_role_policy_attachment.app_session_manager`: `AmazonSSMManagedInstanceCore` on the app role | IAP needs no instance-side grant. Operators need `roles/iap.tunnelResourceAccessor`, which is granted to people outside this template | **Found by review while writing Memo 11, not by the scanner.** Port 22 was gone, but the role held only `ssm:GetParameter`, so the SSM agent could not register. There was no administrative path at all: a fix that leaves no way to administer the host gets reverted under pressure. Checkov reported 16 findings either way. |
 | Close the other doors to the host | `metadata_options { http_tokens = "required" }` (IMDSv2) | `block-project-ssh-keys = true`; Shielded VM (secure boot, vTPM, integrity monitoring) | A project-wide SSH key, or a metadata request triggered by SSRF, would let someone bypass the closed port. |
 | State the purpose of every rule | Descriptions on every ingress and egress rule | n/a | A rule with no stated purpose is how `temp-debug-ssh` (W8) lived for a month. |
 | Narrow egress | `-1` to `0.0.0.0/0` became 443 out, plus 5432 to the VPC CIDR only | (GCP default egress unchanged; see control comparison) | The host needs package mirrors, the cloud APIs and its database, and nothing else. |

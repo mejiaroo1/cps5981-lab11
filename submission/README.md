@@ -13,6 +13,7 @@ Repository: https://github.com/mejiaroo1/cps5981-lab11
 | (between) | Infrastructure fixed by control objective; policy v1.1.0 with 3 exact exceptions | BLOCKED | 25: block 9 (all pipeline), warn 4, record 9, accepted 3 | [49963984834](https://github.com/mejiaroo1/cps5981-lab11/actions/runs/49963984834) |
 | C | Pipeline hardened, CODEOWNERS added | PASSED | 16: block 0, warn 4, record 9, accepted 3 | [49964126266](https://github.com/mejiaroo1/cps5981-lab11/actions/runs/49964126266) |
 | C2 | PR #3: CloudTrail delivery policy (a review finding the scanner passed) | PASSED | 16: block 0, warn 4, record 9, accepted 3 | [49964731754](https://github.com/mejiaroo1/cps5981-lab11/actions/runs/49964731754) |
+| C3 | PR #5: Session Manager permissions for the app role (a second review finding the scanner passed) | PASSED | 16: block 0, warn 4, record 9, accepted 3 | [49965534615](https://github.com/mejiaroo1/cps5981-lab11/actions/runs/49965534615) |
 | D1 | drift-check on the starter | FAILED (exit 2) | 1 divergence: `temp-debug-ssh` 22/tcp from 0.0.0.0/0 | [49963337153](https://github.com/mejiaroo1/cps5981-lab11/actions/runs/49963337153) |
 | D2 | drift-check after reconciling through PR #2 | PASSED | No drift | [49964434453](https://github.com/mejiaroo1/cps5981-lab11/actions/runs/49964434453) |
 
@@ -21,17 +22,20 @@ Pull requests:
 - [#1](https://github.com/mejiaroo1/cps5981-lab11/pull/1): policy, infrastructure and pipeline (Runs B, between, C).
 - [#2](https://github.com/mejiaroo1/cps5981-lab11/pull/2): drift reconciliation.
 - [#3](https://github.com/mejiaroo1/cps5981-lab11/pull/3): trail delivery.
+- [#4](https://github.com/mejiaroo1/cps5981-lab11/pull/4): the first version of this folder.
+- [#5](https://github.com/mejiaroo1/cps5981-lab11/pull/5): the Session Manager path.
+- [#6](https://github.com/mejiaroo1/cps5981-lab11/pull/6): this folder updated to the final run.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| [`iac-before/`](iac-before/), [`iac-after/`](iac-after/) | Both clouds' templates as they were (starter `c88334a`) and as they are (`71ed8f8`). They are identical to the `iac-snapshot` in the Run A and Run C2 artifacts. |
-| [`scan-before.json`](scan-before.json), [`scan-after.json`](scan-after.json) | Raw Checkov 3.4.3 output from Run A (46 failed) and Run C2 (16 failed). |
-| [`pipeline-scan-before.json`](pipeline-scan-before.json), [`pipeline-scan-after.json`](pipeline-scan-after.json) | Raw zizmor 1.32.0 output from Run A (9 findings) and Run C2 (none). |
+| [`iac-before/`](iac-before/), [`iac-after/`](iac-after/) | Both clouds' templates as they were (starter `c88334a`) and as they are (`d7efbb1`). They are identical to the `iac-snapshot` in the Run A and Run C3 artifacts. |
+| [`scan-before.json`](scan-before.json), [`scan-after.json`](scan-after.json) | Raw Checkov 3.4.3 output from Run A (46 failed) and Run C3 (16 failed). |
+| [`pipeline-scan-before.json`](pipeline-scan-before.json), [`pipeline-scan-after.json`](pipeline-scan-after.json) | Raw zizmor 1.32.0 output from Run A (9 findings) and Run C3 (none). |
 | [`remediation-diff.md`](remediation-diff.md), [`remediation.patch`](remediation.patch) | The change and the reason for each element, by control objective, plus the full diff. |
 | [`control-comparison.md`](control-comparison.md) | Eight objectives across AWS and GCP, what found each weakness, the "neither found" row, and what IaC analysis found that application analysis could not. |
-| [`gate-decisions/`](gate-decisions/) | The gate's decision table from Runs A, B, between, C and C2. |
+| [`gate-decisions/`](gate-decisions/) | The gate's decision table from Runs A, B, between, C, C2 and C3. |
 | [`drift/`](drift/) | Drift reports from Runs D1 and D2. |
 | [`branch-protection/`](branch-protection/) | The `protect-main` ruleset as the API returns it, CODEOWNERS, and the refused direct push to `main`. |
 | [`../gate-policy.md`](../gate-policy.md) | Policy v1.1.0: rules by objective, exact-finding exceptions and change log. |
